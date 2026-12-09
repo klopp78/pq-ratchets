@@ -1,0 +1,132 @@
+{
+  "diagnostic_only": true,
+  "bytes": 14947,
+  "rows": [
+    {
+      "case": 0,
+      "ok": true,
+      "reference_gas": 365268,
+      "candidate_gas": 26581
+    },
+    {
+      "case": 1,
+      "ok": true,
+      "reference_gas": 365268,
+      "candidate_gas": 26581
+    },
+    {
+      "case": 2,
+      "ok": true,
+      "reference_gas": 365268,
+      "candidate_gas": 26581
+    },
+    {
+      "case": 3,
+      "ok": true,
+      "reference_gas": 365268,
+      "candidate_gas": 26581
+    },
+    {
+      "case": 4,
+      "ok": false,
+      "reference_gas": 2397,
+      "candidate_gas": 3902
+    },
+    {
+      "case": 5,
+      "ok": false,
+      "reference_gas": 7871,
+      "candidate_gas": 3902
+    },
+    {
+      "case": 6,
+      "ok": false,
+      "reference_gas": 13345,
+      "candidate_gas": 3902
+    },
+    {
+      "case": 7,
+      "ok": false,
+      "reference_gas": 18819,
+      "candidate_gas": 3902
+    },
+    {
+      "case": 8,
+      "ok": false,
+      "reference_gas": 163,
+      "candidate_gas": 47
+    },
+    {
+      "case": 9,
+      "ok": true,
+      "reference_gas": 365268,
+      "candidate_gas": 26581
+    },
+    {
+      "case": 10,
+      "ok": false,
+      "reference_gas": 163,
+      "candidate_gas": 47
+    },
+    {
+      "case": 11,
+      "ok": false,
+      "reference_gas": 68,
+      "candidate_gas": 47
+    },
+    {
+      "case": 12,
+      "ok": false,
+      "reference_gas": 101,
+      "candidate_gas": 47
+    },
+    {
+      "case": 13,
+      "ok": true,
+      "reference_gas": 365268,
+      "candidate_gas": 26581
+    },
+    {
+      "case": 14,
+      "ok": true,
+      "reference_gas": 365268,
+      "candidate_gas": 26581
+    },
+    {
+      "case": 15,
+      "ok": true,
+      "reference_gas": 365268,
+      "candidate_gas": 26581
+    },
+    {
+      "case": 16,
+      "ok": true,
+      "reference_gas": 365268,
+      "candidate_gas": 26581
+    },
+    {
+      "case": 17,
+      "ok": true,
+      "reference_gas": 365268,
+      "candidate_gas": 26581
+    },
+    {
+      "case": 18,
+      "ok": true,
+      "reference_gas": 365268,
+      "candidate_gas": 26581
+    },
+    {
+      "case": 19,
+      "ok": true,
+      "reference_gas": 365268,
+      "candidate_gas": 26581
+    },
+    {
+      "case": 20,
+      "ok": true,
+      "reference_gas": 365268,
+      "candidate_gas": 26581
+    }
+  ]
+}

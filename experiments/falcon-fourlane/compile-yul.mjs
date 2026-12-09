@@ -1,0 +1,12 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import solc from 'solc';
+const file=process.argv[2];
+const source=await readFile(file,'utf8');
+const spec={language:'Yul',sources:{[file]:{content:source}},settings:{optimizer:{enabled:process.argv[3]!=='unoptimized',runs:200},evmVersion:'prague',metadata:{bytecodeHash:'none',appendCBOR:false},outputSelection:{'*':{'*':['evm.bytecode.object']}}}};
+const compiled=JSON.parse(solc.compile(JSON.stringify(spec)));
+for(const e of compiled.errors||[])if(e.severity==='error')throw Error(e.formattedMessage);
+const entries=Object.entries(compiled.contracts[file]);
+const [name,obj]=entries[0];
+const hex=obj.evm.bytecode.object;
+await writeFile(file+'.hex',hex+'\n');
+console.log(JSON.stringify({name,bytes:hex.length/2,compiler:solc.version()}));

@@ -1,0 +1,168 @@
+object "FalconFourLane64" { code {
+ if or(lt(calldatasize(),8196), xor(shr(224,calldataload(0)),0x71a98004)) { revert(0,0) }
+ // Reject any of the 256 input words outside the field.
+ let bad := 0
+ bad := or(bad,or(or(or(gt(calldataload(4),12288), gt(calldataload(36),12288)), or(gt(calldataload(68),12288), gt(calldataload(100),12288))), or(or(gt(calldataload(132),12288), gt(calldataload(164),12288)), or(gt(calldataload(196),12288), gt(calldataload(228),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(260),12288), gt(calldataload(292),12288)), or(gt(calldataload(324),12288), gt(calldataload(356),12288))), or(or(gt(calldataload(388),12288), gt(calldataload(420),12288)), or(gt(calldataload(452),12288), gt(calldataload(484),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(516),12288), gt(calldataload(548),12288)), or(gt(calldataload(580),12288), gt(calldataload(612),12288))), or(or(gt(calldataload(644),12288), gt(calldataload(676),12288)), or(gt(calldataload(708),12288), gt(calldataload(740),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(772),12288), gt(calldataload(804),12288)), or(gt(calldataload(836),12288), gt(calldataload(868),12288))), or(or(gt(calldataload(900),12288), gt(calldataload(932),12288)), or(gt(calldataload(964),12288), gt(calldataload(996),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(1028),12288), gt(calldataload(1060),12288)), or(gt(calldataload(1092),12288), gt(calldataload(1124),12288))), or(or(gt(calldataload(1156),12288), gt(calldataload(1188),12288)), or(gt(calldataload(1220),12288), gt(calldataload(1252),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(1284),12288), gt(calldataload(1316),12288)), or(gt(calldataload(1348),12288), gt(calldataload(1380),12288))), or(or(gt(calldataload(1412),12288), gt(calldataload(1444),12288)), or(gt(calldataload(1476),12288), gt(calldataload(1508),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(1540),12288), gt(calldataload(1572),12288)), or(gt(calldataload(1604),12288), gt(calldataload(1636),12288))), or(or(gt(calldataload(1668),12288), gt(calldataload(1700),12288)), or(gt(calldataload(1732),12288), gt(calldataload(1764),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(1796),12288), gt(calldataload(1828),12288)), or(gt(calldataload(1860),12288), gt(calldataload(1892),12288))), or(or(gt(calldataload(1924),12288), gt(calldataload(1956),12288)), or(gt(calldataload(1988),12288), gt(calldataload(2020),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(2052),12288), gt(calldataload(2084),12288)), or(gt(calldataload(2116),12288), gt(calldataload(2148),12288))), or(or(gt(calldataload(2180),12288), gt(calldataload(2212),12288)), or(gt(calldataload(2244),12288), gt(calldataload(2276),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(2308),12288), gt(calldataload(2340),12288)), or(gt(calldataload(2372),12288), gt(calldataload(2404),12288))), or(or(gt(calldataload(2436),12288), gt(calldataload(2468),12288)), or(gt(calldataload(2500),12288), gt(calldataload(2532),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(2564),12288), gt(calldataload(2596),12288)), or(gt(calldataload(2628),12288), gt(calldataload(2660),12288))), or(or(gt(calldataload(2692),12288), gt(calldataload(2724),12288)), or(gt(calldataload(2756),12288), gt(calldataload(2788),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(2820),12288), gt(calldataload(2852),12288)), or(gt(calldataload(2884),12288), gt(calldataload(2916),12288))), or(or(gt(calldataload(2948),12288), gt(calldataload(2980),12288)), or(gt(calldataload(3012),12288), gt(calldataload(3044),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(3076),12288), gt(calldataload(3108),12288)), or(gt(calldataload(3140),12288), gt(calldataload(3172),12288))), or(or(gt(calldataload(3204),12288), gt(calldataload(3236),12288)), or(gt(calldataload(3268),12288), gt(calldataload(3300),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(3332),12288), gt(calldataload(3364),12288)), or(gt(calldataload(3396),12288), gt(calldataload(3428),12288))), or(or(gt(calldataload(3460),12288), gt(calldataload(3492),12288)), or(gt(calldataload(3524),12288), gt(calldataload(3556),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(3588),12288), gt(calldataload(3620),12288)), or(gt(calldataload(3652),12288), gt(calldataload(3684),12288))), or(or(gt(calldataload(3716),12288), gt(calldataload(3748),12288)), or(gt(calldataload(3780),12288), gt(calldataload(3812),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(3844),12288), gt(calldataload(3876),12288)), or(gt(calldataload(3908),12288), gt(calldataload(3940),12288))), or(or(gt(calldataload(3972),12288), gt(calldataload(4004),12288)), or(gt(calldataload(4036),12288), gt(calldataload(4068),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(4100),12288), gt(calldataload(4132),12288)), or(gt(calldataload(4164),12288), gt(calldataload(4196),12288))), or(or(gt(calldataload(4228),12288), gt(calldataload(4260),12288)), or(gt(calldataload(4292),12288), gt(calldataload(4324),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(4356),12288), gt(calldataload(4388),12288)), or(gt(calldataload(4420),12288), gt(calldataload(4452),12288))), or(or(gt(calldataload(4484),12288), gt(calldataload(4516),12288)), or(gt(calldataload(4548),12288), gt(calldataload(4580),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(4612),12288), gt(calldataload(4644),12288)), or(gt(calldataload(4676),12288), gt(calldataload(4708),12288))), or(or(gt(calldataload(4740),12288), gt(calldataload(4772),12288)), or(gt(calldataload(4804),12288), gt(calldataload(4836),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(4868),12288), gt(calldataload(4900),12288)), or(gt(calldataload(4932),12288), gt(calldataload(4964),12288))), or(or(gt(calldataload(4996),12288), gt(calldataload(5028),12288)), or(gt(calldataload(5060),12288), gt(calldataload(5092),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(5124),12288), gt(calldataload(5156),12288)), or(gt(calldataload(5188),12288), gt(calldataload(5220),12288))), or(or(gt(calldataload(5252),12288), gt(calldataload(5284),12288)), or(gt(calldataload(5316),12288), gt(calldataload(5348),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(5380),12288), gt(calldataload(5412),12288)), or(gt(calldataload(5444),12288), gt(calldataload(5476),12288))), or(or(gt(calldataload(5508),12288), gt(calldataload(5540),12288)), or(gt(calldataload(5572),12288), gt(calldataload(5604),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(5636),12288), gt(calldataload(5668),12288)), or(gt(calldataload(5700),12288), gt(calldataload(5732),12288))), or(or(gt(calldataload(5764),12288), gt(calldataload(5796),12288)), or(gt(calldataload(5828),12288), gt(calldataload(5860),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(5892),12288), gt(calldataload(5924),12288)), or(gt(calldataload(5956),12288), gt(calldataload(5988),12288))), or(or(gt(calldataload(6020),12288), gt(calldataload(6052),12288)), or(gt(calldataload(6084),12288), gt(calldataload(6116),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(6148),12288), gt(calldataload(6180),12288)), or(gt(calldataload(6212),12288), gt(calldataload(6244),12288))), or(or(gt(calldataload(6276),12288), gt(calldataload(6308),12288)), or(gt(calldataload(6340),12288), gt(calldataload(6372),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(6404),12288), gt(calldataload(6436),12288)), or(gt(calldataload(6468),12288), gt(calldataload(6500),12288))), or(or(gt(calldataload(6532),12288), gt(calldataload(6564),12288)), or(gt(calldataload(6596),12288), gt(calldataload(6628),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(6660),12288), gt(calldataload(6692),12288)), or(gt(calldataload(6724),12288), gt(calldataload(6756),12288))), or(or(gt(calldataload(6788),12288), gt(calldataload(6820),12288)), or(gt(calldataload(6852),12288), gt(calldataload(6884),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(6916),12288), gt(calldataload(6948),12288)), or(gt(calldataload(6980),12288), gt(calldataload(7012),12288))), or(or(gt(calldataload(7044),12288), gt(calldataload(7076),12288)), or(gt(calldataload(7108),12288), gt(calldataload(7140),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(7172),12288), gt(calldataload(7204),12288)), or(gt(calldataload(7236),12288), gt(calldataload(7268),12288))), or(or(gt(calldataload(7300),12288), gt(calldataload(7332),12288)), or(gt(calldataload(7364),12288), gt(calldataload(7396),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(7428),12288), gt(calldataload(7460),12288)), or(gt(calldataload(7492),12288), gt(calldataload(7524),12288))), or(or(gt(calldataload(7556),12288), gt(calldataload(7588),12288)), or(gt(calldataload(7620),12288), gt(calldataload(7652),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(7684),12288), gt(calldataload(7716),12288)), or(gt(calldataload(7748),12288), gt(calldataload(7780),12288))), or(or(gt(calldataload(7812),12288), gt(calldataload(7844),12288)), or(gt(calldataload(7876),12288), gt(calldataload(7908),12288)))))
+ bad := or(bad,or(or(or(gt(calldataload(7940),12288), gt(calldataload(7972),12288)), or(gt(calldataload(8004),12288), gt(calldataload(8036),12288))), or(or(gt(calldataload(8068),12288), gt(calldataload(8100),12288)), or(gt(calldataload(8132),12288), gt(calldataload(8164),12288)))))
+ if bad { revert(0,0) }
+ // The pad is 10000 times the first norm outside the permitted range.
+ let norm := 42543410000
+ { let v := calldataload(4) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(36) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(68) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(100) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(132) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(164) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(196) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(228) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(260) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(292) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(324) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(356) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(388) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(420) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(452) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(484) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(516) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(548) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(580) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(612) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(644) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(676) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(708) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(740) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(772) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(804) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(836) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(868) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(900) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(932) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(964) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(996) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1028) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1060) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1092) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1124) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1156) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1188) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1220) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1252) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1284) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1316) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1348) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1380) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1412) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1444) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1476) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1508) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1540) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1572) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1604) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1636) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1668) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1700) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1732) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1764) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1796) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1828) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1860) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1892) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1924) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1956) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(1988) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2020) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2052) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2084) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2116) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2148) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2180) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2212) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2244) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2276) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2308) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2340) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2372) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2404) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2436) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2468) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2500) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2532) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2564) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2596) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2628) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2660) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2692) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2724) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2756) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2788) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2820) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2852) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2884) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2916) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2948) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(2980) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3012) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3044) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3076) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3108) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3140) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3172) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3204) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3236) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3268) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3300) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3332) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3364) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3396) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3428) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3460) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3492) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3524) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3556) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3588) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3620) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3652) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3684) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3716) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3748) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3780) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3812) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3844) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3876) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3908) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3940) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(3972) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(4004) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(4036) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ { let v := calldataload(4068) let m := add(v,mul(sub(12289,add(v,v)),div(add(v,6144),12289))) norm := add(norm,mul(m,m)) }
+ mstore(2048,norm)

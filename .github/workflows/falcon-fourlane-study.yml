@@ -1,0 +1,44 @@
+name: Reproduce four-lane Falcon negative result
+
+on:
+  push:
+    branches: [falcon-fourlane-study]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: experiments/falcon-fourlane
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.22.3
+      - name: Install pinned diagnostic dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install z3-solver==5.5.0.0
+          npm ci --ignore-scripts --no-audit --no-fund
+          git clone --filter=blob:none --no-checkout https://github.com/MuncleUscles/pnp.fun.git tools
+          git -C tools checkout b27b6f5b323fed09eb0d36649801bf469c33fced
+      - name: Rebuild independent models and candidate runtimes
+        run: |
+          .venv/bin/python falcon_fourlane_bounds.py
+          .venv/bin/python build_falcon_fourlane.py
+          .venv/bin/python build_falcon_radix.py
+          node compile-yul.mjs FalconFourLane.yul unoptimized
+          node compile-yul.mjs FalconRadix.yul unoptimized
+      - name: Compare pinned reference and exact opcode census
+        run: |
+          .venv/bin/python measure_fourlane.py FalconFourLane.yul.hex
+          .venv/bin/python measure_fourlane.py FalconRadix.yul.hex
+          .venv/bin/python profile_fourlane_gas.py
+          git diff --exit-code -- FalconFourLane.yul.hex FalconRadix.yul.hex

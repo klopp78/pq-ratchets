@@ -1,0 +1,6 @@
+{
+  "name": "falcon-fourlane-research",
+  "private": true,
+  "type": "module",
+  "dependencies": { "solc": "0.8.37" }
+}
